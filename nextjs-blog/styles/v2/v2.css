@@ -886,7 +886,7 @@ body.v2-page .v2-contact-cutelinks * {
 }
 
 .v2-boc-backdrop-hero::before {
-  background-image: url("/bunchofcards/bliss.jpg");
+  background-image: url("../../public/bunchofcards/bliss.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;

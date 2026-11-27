@@ -103,29 +103,16 @@ export default function StoryBlockView({
   isDark: boolean;
 }) {
   const textColor = isDark ? "#FFFFFF" : "#000000";
-  const isPlanningImage = Boolean(
-    block.image && /2clock[-_]planning\.png$/i.test(block.image),
-  );
-  const isClockImage = Boolean(
-    block.image && /2clock-clock\.png$/i.test(block.image),
-  );
-  const isKpiDbImage = Boolean(
-    block.image && /2clock-(kpi|db)\.png$/i.test(block.image),
-  );
-  const isSmallRgbastSplitImage = Boolean(
-    block.image && /(rgbast-generation|rgbast-cube)\.png$/i.test(block.image),
-  );
+  const isPlanningImage = block.id === "2clock-story-2";
+  const isClockImage = block.id === "2clock-story-3";
+  const isKpiDbImage = block.id === "2clock-story-5" || block.id === "2clock-story-7";
+  const isSmallRgbastSplitImage = block.id === "rgbast-story-6" || block.id === "rgbast-story-10";
   const isRgbastOr2ClockStoryBlock = /^(rgbast|2clock)-story-/i.test(block.id);
   const isPathfinderStoryBlock = /^pathfinder-story-/i.test(block.id);
   const isPathfinderDualImageBlock = /^pathfinder-story-6b$/i.test(block.id);
-  const isPathfinderSmallFullImage = block.image === "/pathfinder/pathfinder-3.png";
+  const isPathfinderSmallFullImage = block.id === "pathfinder-story-10";
   const isSmall2ClockSplitImage = isPlanningImage || isClockImage;
-  const isPortraitStoryImage = Boolean(
-    block.image &&
-      /(rgbast-generation|rgbast-cube|2clock[-_]planning|2clock-clock)\.png$/i.test(
-        block.image,
-      ),
-  );
+  const isPortraitStoryImage = isSmallRgbastSplitImage || isSmall2ClockSplitImage;
   const imageAspectRatio = isPortraitStoryImage ? "5/6" : "16/10";
   const imageContainerClass = isSmall2ClockSplitImage || isSmallRgbastSplitImage
     ? "w-full md:w-1/2 md:mx-auto"

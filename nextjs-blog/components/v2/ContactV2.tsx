@@ -9,13 +9,14 @@ import {
 } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import CVModal from "../v1/CVModal";
+import CVModal, { CV_FILE } from "../v1/CVModal";
 import CuteLinks from "../v1/CuteLinks";
-import GlitchTitle from "./GlitchTitle";
 import type { PortfolioCopy } from "./i18n";
 import frCopy from "./i18n/fr.json";
 
 const CONTACT_OVERLAP = "clamp(-120px, -7vw, -36px)";
+const CONTACT_EMAIL = "hernandez.mathieu19@gmail.com";
+const CONTACT_EMAIL_LINK = `mailto:${CONTACT_EMAIL}`;
 const CONTACT_BG_GLYPHS = [
     { char: "#", x: 7, y: 14, size: "clamp(3.4rem, 8vw, 8.2rem)", rot: "-8deg", opacity: 0.14 },
     { char: "&", x: 16, y: 33, size: "clamp(3rem, 6.6vw, 6.8rem)", rot: "11deg", opacity: 0.12 },
@@ -397,14 +398,18 @@ interface ContactCardProps {
     icon: React.ReactNode;
     label: string;
     value: string;
-    onClick?: (e: React.MouseEvent) => void;
-    href?: string;
+    onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+    href: string;
 }
 
 function ContactCard({ icon, label, value, onClick, href }: ContactCardProps) {
-    const inner = (
-        <div
-            className="v2-contact-card group flex flex-col items-start gap-3 p-5 cursor-pointer transition-colors duration-300 hover:bg-[#DD3A3A12]"
+    const opensNewTab = href.startsWith("https://");
+    return (
+        <a
+            href={href}
+            target={opensNewTab ? "_blank" : undefined}
+            rel={opensNewTab ? "noopener noreferrer" : undefined}
+            className="v2-contact-card group flex flex-col items-start gap-3 p-5 no-underline cursor-pointer transition-colors duration-300 hover:bg-[#DD3A3A12]"
             onClick={onClick}
             style={{
                 background: "rgba(221,58,58,0)",
@@ -436,21 +441,8 @@ function ContactCard({ icon, label, value, onClick, href }: ContactCardProps) {
                     {value}
                 </div>
             </div>
-        </div>
+        </a>
     );
-
-    if (href)
-        return (
-            <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block no-underline"
-            >
-                {inner}
-            </a>
-        );
-    return <div>{inner}</div>;
 }
 
 /* ─── main ─────────────────────────────────────── */
@@ -460,19 +452,14 @@ export default function ContactV2({
     copy?: PortfolioCopy["contact"];
 }) {
     const sectionRef = useRef<HTMLElement>(null);
-    const contentRef = useRef<HTMLDivElement>(null);
-    const colLeft = useRef<HTMLDivElement>(null);
     const colRight = useRef<HTMLDivElement>(null);
     const [isCVOpen, setIsCVOpen] = useState(false);
-    const [emailDisplay, setEmailDisplay] = useState(
-        "hernandez.mathieu19@gmail.com",
-    );
+    const [emailCopied, setEmailCopied] = useState(false);
+    const emailResetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-            const isMobile = window.matchMedia("(max-width: 1023px)").matches;
-
             ScrollTrigger.create({
                 trigger: sectionRef.current,
                 start: "top bottom",
@@ -504,72 +491,6 @@ export default function ContactV2({
             }
 
             gsap.fromTo(
-                sectionRef.current,
-                {
-                    y: isMobile
-                        ? Math.round(window.innerHeight * 0.16)
-                        : Math.round(window.innerHeight * 0.22),
-                },
-                {
-                    y: 0,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top bottom",
-                        end: "top top",
-                        scrub: true,
-                        invalidateOnRefresh: true,
-                    },
-                },
-            );
-
-            gsap.fromTo(
-                contentRef.current,
-                { opacity: 0.2, y: 30 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top 88%",
-                        end: "top 58%",
-                        scrub: true,
-                    },
-                },
-            );
-            gsap.fromTo(
-                contentRef.current,
-                { opacity: 1, y: 0 },
-                {
-                    opacity: 0.2,
-                    y: -18,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "bottom 50%",
-                        end: "bottom 10%",
-                        scrub: true,
-                    },
-                },
-            );
-
-            gsap.fromTo(
-                colLeft.current,
-                { x: -40, opacity: 0 },
-                {
-                    x: 0,
-                    opacity: 1,
-                    duration: 0.9,
-                    ease: "power2.out",
-                    scrollTrigger: {
-                        trigger: colLeft.current,
-                        start: "top 80%",
-                        toggleActions: "play none none none",
-                    },
-                },
-            );
-            gsap.fromTo(
                 colRight.current,
                 { x: 40, opacity: 0 },
                 {
@@ -589,14 +510,25 @@ export default function ContactV2({
         return () => {
             ctx.revert();
             document.body.classList.remove("v2-contact-active");
+            if (emailResetTimer.current !== null) {
+                clearTimeout(emailResetTimer.current);
+            }
         };
     }, []);
 
-    const handleCopyEmail = () => {
-        const email = "hernandez.mathieu19@gmail.com";
-        navigator.clipboard.writeText(email);
-        setEmailDisplay(copy.emailCopied);
-        setTimeout(() => setEmailDisplay(email), 1400);
+    const handleCopyEmail: React.MouseEventHandler<HTMLAnchorElement> = async (event) => {
+        if (!navigator.clipboard?.writeText || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        try {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            setEmailCopied(true);
+            if (emailResetTimer.current !== null) {
+                clearTimeout(emailResetTimer.current);
+            }
+            emailResetTimer.current = setTimeout(() => setEmailCopied(false), 1400);
+        } catch {
+            window.location.href = CONTACT_EMAIL_LINK;
+        }
     };
 
     return (
@@ -612,24 +544,18 @@ export default function ContactV2({
         >
             <ContactGlyphBackground />
 
-            <div ref={contentRef} className="relative z-20">
+            <div className="relative z-20">
                 {/* Mega title */}
                 <div className="mb-16">
-                    <GlitchTitle
-                        text={copy.title}
-                        color="#DD3A3A"
-                        triggerRef={sectionRef}
-                        className="v2-mega-title"
-                        style={{ color: "#DD3A3A" }}
-                        startDesktop="top 84%"
-                        startMobile="top 95%"
-                    />
+                    <h2 className="v2-mega-title" style={{ color: "#DD3A3A" }}>
+                        {copy.title}
+                    </h2>
                 </div>
 
                 {/* Two-column layout */}
                 <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 items-start">
                     {/* Left: intro + 2×2 grid */}
-                    <div ref={colLeft} className="flex-1 opacity-0">
+                    <div className="flex-1">
                         <p
                             className="text-sm leading-relaxed mb-10 max-w-md"
                             style={{
@@ -644,7 +570,8 @@ export default function ContactV2({
                             <ContactCard
                                 icon={<FaEnvelope />}
                                 label={copy.emailLabel}
-                                value={emailDisplay}
+                                value={emailCopied ? copy.emailCopied : CONTACT_EMAIL}
+                                href={CONTACT_EMAIL_LINK}
                                 onClick={handleCopyEmail}
                             />
                             <ContactCard
@@ -663,11 +590,11 @@ export default function ContactV2({
                                 icon={<FaFileDownload />}
                                 label={copy.cvLabel}
                                 value={copy.cvValue}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    requestAnimationFrame(() =>
-                                        setIsCVOpen(true),
-                                    );
+                                href={CV_FILE}
+                                onClick={(event) => {
+                                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                                    event.preventDefault();
+                                    setIsCVOpen(true);
                                 }}
                             />
                         </div>
@@ -706,7 +633,7 @@ export default function ContactV2({
                     {/* Right: ASCII cat */}
                     <div
                         ref={colRight}
-                        className="flex-shrink-0 opacity-0 hidden lg:flex flex-col items-end lg:-mt-64"
+                        className="flex-shrink-0 hidden lg:flex flex-col items-end lg:-mt-64"
                     >
                         <CatArt />
                     </div>

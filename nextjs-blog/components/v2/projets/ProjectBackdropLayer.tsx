@@ -1,3 +1,4 @@
+import * as projectImages from "../../projectImages";
 import type { CSSProperties } from "react";
 import type { BackdropConfig } from "./visual-style";
 
@@ -57,7 +58,7 @@ export default function ProjectBackdropLayer({
         aria-hidden="true"
         style={{
           ...commonLayerStyle(opacity),
-          backgroundImage: "url('/pathfinder/pathfinder-background.png')",
+          backgroundImage: `url(${projectImages.pathfinderBackground.src})`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center center",
           backgroundSize: "cover",

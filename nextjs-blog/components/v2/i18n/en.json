@@ -109,7 +109,7 @@
           },
           "bunchofcards-story-2": {
             "title": "Project",
-            "text": "**bunchofcards** contains dozens of cards that I manually **scanned** and **edited** so they are correctly cropped and all at the same scale. It presents them through a **scrollable** list, where every card constantly **turns** toward the cursor, or through a grid repeating the cards **infinitely**. Clicking a card lets you view it in **3D, front and back**, and get a description of it.<br/><br/>For this project I wanted to recreate a retro aesthetic, close to **Windows XP**, also inspired by the **Source** game engine (through the pink and black grid backgrounds, and an easter egg).<br/><br/>These cards I collect represent moments or **experiences** from my life. Other details and features using the cards are present on the site."
+            "text": "**bunchofcards** contains dozens of cards that I manually **scanned** and **edited** so they are correctly cropped and all at the same scale. It presents them through a **scrollable** list, where every card constantly **turns** toward the cursor, or through a grid repeating the cards **infinitely**. Clicking a card lets you view it in **3D, front and back**, and get a description of it.<br/><br/>For this project I wanted to recreate a retro aesthetic, inspired by **Windows XP**, especially its **taskbar**, as well as by the **Source** game engine (through the pink and black grid backgrounds, and an easter egg).<br/><br/>These cards I collect represent moments or **experiences** from my life. Other details and features using the cards are present on the site."
           }
         }
       },
@@ -134,7 +134,11 @@
             "text": "For color indexing, RGBAST uses **lexicographic ordering**, with letters instead of numbers, so the order can be preserved without reindexing every item when a color is inserted at the beginning.<br/> [Lexicographic order - Wikipedia](https://en.wikipedia.org/wiki/Lexicographic_order)<br/><br/>Only the moved or inserted item changes, so no extra changes need to be stored."
           },
           "rgbast-story-5": {
-            "text": "Keeping the code-repository theme, RGBAST also includes folders to organize palettes and generate more meaningful URLs:<br/><br/>[https://www.rgbast.com/users/thameiu/projets/ErgoSix](https://www.rgbast.com/users/thameiu/projets%2FErgoSix)"
+            "text": "Keeping the code-repository theme, RGBAST also includes folders to organize palettes and generate more meaningful URLs:<br/><br/>[https://www.rgbast.com/users/thameiu/projets/ErgoSix](https://www.rgbast.com/users/thameiu/projets/ErgoSix)"
+          },
+          "rgbast-story-projects": {
+            "title": "Projects",
+            "text": "**Projects** let you group multiple palettes and bookmarks in one place and work on palettes with colleagues. **Conflict resolution** is built into the merge process, much like in **Git**."
           },
           "rgbast-story-6": {
             "text": "For palette generation, users can choose **harmony** modes, making it possible to generate opposite colors, nearby shades, or palettes centered around 1 to 3 colors that matter to them. If an image is inspiring, RGBAST can also extract its **dominant colors**.",
@@ -144,7 +148,7 @@
             "text": "PDF, PNG, SVG, and even CSS/SCSS variable exports are also available for maximum palette portability."
           },
           "rgbast-story-8": {
-            "text": "To complete the app, I added a **color picker** that provides useful information about a color: conversions, an approximate name, contrast against black, white, or another color, equivalents for different kinds of color blindness, and especially the **Bast Score**: an original 0-to-100 score that indicates how indescribable, ambiguous, or bastardized a color is. That is where RGBAST gets its name, even though there is also a wordplay with “Past”."
+            "text": "To complete the app, I added a **color picker** that provides useful information about a color: conversions, an approximate name, contrast against black, white, or another color, equivalents for different kinds of color blindness, and especially the **BAST Index**. It measures a color’s **naming entropy** in **OKLab** on a scale from 0 to 100: the higher the index, the more ambiguous the color’s name. The reference color centroids are derived from the [XKCD Color Survey](https://blog.xkcd.com/2010/05/03/color-survey-results/). That is where RGBAST gets its name, even though there is also a wordplay with “Past”."
           },
           "rgbast-story-9": {
             "text": "While building that feature, I ran into another problem. I wanted a picker that could display every RGB color in a single image... but that is impossible if the result needs to stay readable, because RGB is a 3D color system. While researching it, I found the idea of a **3D RGB visualizer**: a cube whose x, y, and z axes map to red, green, and blue values from 0 to 255."

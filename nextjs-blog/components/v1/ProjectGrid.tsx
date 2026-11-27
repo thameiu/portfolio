@@ -1,3 +1,4 @@
+import * as projectImages from "../projectImages";
 import ProjectCard from "./ProjectCard";
 import { SiNextdotjs, SiCplusplus, SiNestjs, SiReact, SiLeaflet, SiDocker, SiTypescript, SiPhp, SiLaravel, SiOpengl, SiCmake, SiTailwindcss, SiExpress, SiPostgresql, SiJenkins, SiJest, SiSupabase } from "react-icons/si";
 import { FaJs, FaNodeJs, FaJava } from "react-icons/fa";
@@ -27,28 +28,28 @@ const ProjectGrid = () => {
       <ProjectCard
         title="2Clock"
         description="Application web de pointage horodaté et d'analyse de KPI en entreprise"
-        previewImage="/2clock/2clock-preview.png"
+        previewImage={projectImages.twoClockPreview.src}
         width="360px"
         height="280px"
         color="#FF331E"
         projectLink="https://github.com/abakar-oumar-abdallah/T-DEV-700"
         projectLinkText="Consulter le dépôt de 2clock"
         screenshots={[
-          "/2clock/2clock-1.png",
-          "/2clock/2clock-2.png",
-          "/2clock/2clock-3.png",
-          "/2clock/2clock-4.png",
-          "/2clock/2clock-5.png",
-          "/2clock/2clock-6.png",
-          "/2clock/2clock-7.png",
-          "/2clock/2clock-8.png",
-          "/2clock/2clock-9.png",
-          "/2clock/2clock-10.png",
-          "/2clock/2clock-11.png",
-          "/2clock/2clock-12.png",
-          "/2clock/2clock-13.png",
-          "/2clock/2clock-14.png",
-          "/2clock/2clock-15.png",
+          projectImages.twoClock1.src,
+          projectImages.twoClock2.src,
+          projectImages.twoClock3.src,
+          projectImages.twoClock4.src,
+          projectImages.twoClock5.src,
+          projectImages.twoClock6.src,
+          projectImages.twoClock7.src,
+          projectImages.twoClock8.src,
+          projectImages.twoClock9.src,
+          projectImages.twoClock10.src,
+          projectImages.twoClock11.src,
+          projectImages.twoClock12.src,
+          projectImages.twoClock13.src,
+          projectImages.twoClock14.src,
+          projectImages.twoClock15.src,
         ]}
         features={[
           "Système de pointage sécurisé : Code éphémère (TOTP) généré via WebSockets et régénéré toutes les 30s.",
@@ -78,18 +79,18 @@ const ProjectGrid = () => {
       <ProjectCard
         title="Pathfinder"
         description="Application web de cartographie de perturbations atmosphériques (FSOC)"
-        previewImage="/pathfinder/miratlas-preview.png"
+        previewImage={projectImages.miratlasPreview.src}
         width="360px"
         height="280px"
         color="#8DC63F"
         projectLink="https://miratlas.com"
         projectLinkText="Consulter le site de Miratlas"
         screenshots={[
-          "/pathfinder/pathfinder-1.png",
-          "/pathfinder/pathfinder-2.png",
-          "/pathfinder/pathfinder-3.png",
-          "/pathfinder/pathfinder-4.png",
-          "/pathfinder/pathfinder-5.png",
+          projectImages.pathfinder1.src,
+          projectImages.pathfinder2.src,
+          projectImages.pathfinder3.src,
+          projectImages.pathfinder4.src,
+          projectImages.pathfinder5.src,
         ]}
         features={[
           "Visualisation de données complexes : Graphiques dynamiques avec Recharts pour les points de présence.",
@@ -115,18 +116,18 @@ const ProjectGrid = () => {
       <ProjectCard
         title="GGPS"
         description="Application web de localisation d'évènements du jeu vidéo"
-        previewImage="/ggps/ggps-preview.png"
+        previewImage={projectImages.ggpsPreview.src}
         width="360px"
         height="280px"
         color="#980000"
         screenshots={[
-          "/ggps/ggps-1.png",
-          "/ggps/ggps-2.png",
-          "/ggps/ggps-3.png",
-          "/ggps/ggps-4.png",
-          "/ggps/ggps-5.png",
-          "/ggps/ggps-6.png",
-          "/ggps/ggps-7.png",
+          projectImages.ggps1.src,
+          projectImages.ggps2.src,
+          projectImages.ggps3.src,
+          projectImages.ggps4.src,
+          projectImages.ggps5.src,
+          projectImages.ggps6.src,
+          projectImages.ggps7.src,
         ]}
         features={[
           "Architecture API REST : Backend performant développé en NestJS.",
@@ -151,11 +152,11 @@ const ProjectGrid = () => {
       {/* <ProjectCard 
         title="Tosser of Coin" 
         description="API Rest - Jeu vidéo de stratégie basé sur le hasard (Pile ou Face)" 
-        previewImage="/tosserofcoin-preview.png"  
+        previewImage={projectImages.tosserofcoinPreview.src}
         width="360px" 
         height="280px"
         screenshots={[
-            "/tosserofcoin-1.png"
+            projectImages.tosserofcoin1.src
         ]}
         features={[
             "API Rest pure : Backend construit avec Node.js, Express et TypeScript.",
@@ -177,13 +178,13 @@ const ProjectGrid = () => {
       <ProjectCard
         title="GLPROJECT"
         description="Moteur de visualisation 3D pédagogique (OpenGL)"
-        previewImage="/glproject/glproject-preview.png"
+        previewImage={projectImages.glprojectPreview.src}
         width="360px"
         height="280px"
         color="#2889AA"
         screenshots={[
-          "/glproject/glproject-1.png",
-          "/glproject/glproject-2.png"
+          projectImages.glproject1.src,
+          projectImages.glproject2.src
         ]}
         features={[
           "Programmation Bas-Niveau : C++ avec gestion mémoire pour interagir avec le GPU.",
@@ -205,13 +206,13 @@ const ProjectGrid = () => {
       <ProjectCard
         title="Finder"
         description="Plateforme de demande de services de proximité entre particuliers"
-        previewImage="/finder/finder-preview.png"
+        previewImage={projectImages.finderPreview.src}
         width="360px"
         height="280px"
         color="#FFA52C"
         screenshots={[
-          "/finder/finder-1.png",
-          "/finder/finder-2.png"
+          projectImages.finder1.src,
+          projectImages.finder2.src
         ]}
         features={[
           "Développement Backend : PHP natif migré vers le framework Laravel.",
@@ -233,11 +234,11 @@ const ProjectGrid = () => {
       {/* <ProjectCard 
         title="ShuckleDex" 
         description="Pokédex Web utilisant l'API PokéAPI" 
-        previewImage="/shuckledex-preview.png" 
+        previewImage={projectImages.shuckledexPreview.src}
         width="360px" 
         height="280px"
         screenshots={[
-            "/shuckledex-1.png"
+            projectImages.shuckledex1.src
         ]}
         features={[
             "Consommation d'API : Récupération asynchrone des données via PokéAPI.",
@@ -257,14 +258,14 @@ const ProjectGrid = () => {
       <ProjectCard
         title="ForceDot"
         description="Bibliothèque de composants React pour présentations"
-        previewImage="/forcedot/forcedot-preview.png"
+        previewImage={projectImages.forcedotPreview.src}
         width="360px"
         height="280px"
         color="#EED7E8"
         light
         screenshots={[
-          "/forcedot/forcedot-1.png",
-          "/forcedot/forcedot-2.png"
+          projectImages.forcedot1.src,
+          projectImages.forcedot2.src
         ]}
         features={[
           "Librairie UI : Création de composants réutilisables pour générer des slides.",
@@ -286,12 +287,12 @@ const ProjectGrid = () => {
       {/* <ProjectCard 
         title="PWDManager" 
         description="Application de gestion de mots de passe (Java Swing)" 
-        previewImage="/pwdmanager-preview.png"  
+        previewImage={projectImages.pwdmanagerPreview.src}
         width="360px" 
         height="280px"
         screenshots={[
-            "/pwdmanager-1.png",
-            "/pwdmanager-2.png"
+            projectImages.pwdmanager1.src,
+            projectImages.pwdmanager2.src
         ]}
         features={[
             "Développement Desktop : Interface graphique (GUI) complète avec Java Swing.",

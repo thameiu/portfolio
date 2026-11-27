@@ -1,3 +1,28 @@
+import * as projectImages from "../../projectImages";
+import rgbast1 from "../../../public/rgbast/rgbast-1.webp";
+import rgbast2 from "../../../public/rgbast/rgbast-2.webp";
+import rgbast3 from "../../../public/rgbast/rgbast-3.webp";
+import rgbast4 from "../../../public/rgbast/rgbast-4.webp";
+import rgbast5 from "../../../public/rgbast/rgbast-5.webp";
+import rgbast6 from "../../../public/rgbast/rgbast-6.webp";
+import rgbast7 from "../../../public/rgbast/rgbast-7.webp";
+import rgbast8 from "../../../public/rgbast/rgbast-8.webp";
+import rgbast9 from "../../../public/rgbast/rgbast-9.webp";
+import rgbast10 from "../../../public/rgbast/rgbast-10.webp";
+import rgbast11 from "../../../public/rgbast/rgbast-11.webp";
+import rgbast12 from "../../../public/rgbast/rgbast-12.webp";
+import rgbast13 from "../../../public/rgbast/rgbast-13.webp";
+import rgbast14 from "../../../public/rgbast/rgbast-14.webp";
+import rgbast15 from "../../../public/rgbast/rgbast-15.webp";
+import rgbast16 from "../../../public/rgbast/rgbast-16.webp";
+import rgbast17 from "../../../public/rgbast/rgbast-17.webp";
+import rgbast18 from "../../../public/rgbast/rgbast-18.webp";
+import bunchofcards1 from "../../../public/bunchofcards/bunchofcards-1.webp";
+import bunchofcards2 from "../../../public/bunchofcards/bunchofcards-2.webp";
+import bunchofcards3 from "../../../public/bunchofcards/bunchofcards-3.webp";
+import bunchofcards4 from "../../../public/bunchofcards/bunchofcards-4.webp";
+import bunchofcards5 from "../../../public/bunchofcards/bunchofcards-5.webp";
+import bunchofcards6 from "../../../public/bunchofcards/bunchofcards-6.webp";
 import type { ProjectData, ProjectStoryBlock } from "./types";
 
 type ProjectCardCopyItem = Partial<
@@ -32,21 +57,24 @@ const WEB_PROJECTS: ProjectData[] = [
             "Nginx",
         ],
         screenshots: [
-            "/rgbast/rgbast-1.png",
-            "/rgbast/rgbast-2.png",
-            "/rgbast/rgbast-3.png",
-            "/rgbast/rgbast-4.png",
-            "/rgbast/rgbast-5.png",
-            "/rgbast/rgbast-6.png",
-            "/rgbast/rgbast-7.png",
-            "/rgbast/rgbast-8.png",
-            "/rgbast/rgbast-9.png",
-            "/rgbast/rgbast-10.png",
-            "/rgbast/rgbast-11.png",
-            "/rgbast/rgbast-12.png",
-            "/rgbast/rgbast-8.png",
-            "/rgbast/rgbast-9.png",
-            "/rgbast/rgbast-10.png",
+            rgbast1.src,
+            rgbast2.src,
+            rgbast3.src,
+            rgbast4.src,
+            rgbast5.src,
+            rgbast6.src,
+            rgbast7.src,
+            rgbast8.src,
+            rgbast9.src,
+            rgbast10.src,
+            rgbast11.src,
+            rgbast12.src,
+            rgbast13.src,
+            rgbast14.src,
+            rgbast15.src,
+            rgbast16.src,
+            rgbast17.src,
+            rgbast18.src,
         ],
         story: [
             {
@@ -60,7 +88,7 @@ const WEB_PROJECTS: ProjectData[] = [
                 layout: "split-right-image",
                 title: "Fonctionnalités",
                 text: "Sur RGBAST, on peut créer des palettes avec 1 à 15 couleurs, chacune avec son label personnalisé. Chaque sauvegarde crée un **Snapshot** avec des changements liés à celui-ci. Au-delà du snapshot initial, SEULS les changements sont stockés : **Addition**, **Modification** (code hexadécimal ou label), **déplacement**, **suppression**). Cela permet de ne stocker que les informations nécessaires sans duplication de données, reproduisant l’essence de Git.",
-                image: "/rgbast/rgbast-4.png",
+                image: rgbast4.src,
                 imageAlt: "Section avec en parallèle l’image rgbast-4",
             },
             {
@@ -76,13 +104,19 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "rgbast-story-5",
                 layout: "text",
-                text: "En restant dans le thème du dépôt de code, un système de dossiers est présent, pour ranger ses palettes, et pour générer des URLs plus pertinentes :<br/><br/>[https://www.rgbast.com/users/thameiu/projets/ErgoSix](https://www.rgbast.com/users/thameiu/projets%2FErgoSix)",
+                text: "En restant dans le thème du dépôt de code, un système de dossiers est présent, pour ranger ses palettes, et pour générer des URLs plus pertinentes :<br/><br/>[https://www.rgbast.com/users/thameiu/projets/ErgoSix](https://www.rgbast.com/users/thameiu/projets/ErgoSix)",
+            },
+            {
+                id: "rgbast-story-projects",
+                layout: "text",
+                title: "Projets",
+                text: "Les **Projets** permettent de regrouper plusieurs palettes et favoris (bookmarks) au même endroit et de collaborer sur des palettes avec des collègues. La **résolution des conflits** est intégrée lors de la fusion des modifications, à la manière de **Git**.",
             },
             {
                 id: "rgbast-story-6",
                 layout: "split-left-image",
                 text: "Pour la génération de palettes, un choix d’**harmonies** est disponible, permettant par exemple d’avoir des couleurs opposées, ou plutôt des nuances proches, et surtout permet de générer des palettes autour d’1 à 3 couleurs, si une vous tient à cœur. Ou alors, si une image est inspirante, il est possible d’en extraire les **couleurs dominantes**.",
-                image: "/rgbast/rgbast-generation.png",
+                image: projectImages.rgbastGeneration.src,
                 imageAlt: "Section avec en parallèle l’image rgbast-generation",
             },
             {
@@ -93,7 +127,7 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "rgbast-story-8",
                 layout: "text",
-                text: "Afin de compléter l’application, un **sélecteur de couleur** est disponible, donnant toutes les informations pertinentes d’une couleur, comme les conversions, son nom approximatif, son contraste sur du noir, blanc, ou une autre couleur, ses équivalences avec différents types de daltonisme, et surtout le **Bast Score** : Score inédit indiquant, sur une échelle de 0 à 100 à quel point une couleur est indescriptible, ambiguë, bâtarde. C’est de là que RGBAST tient son nom, même si un jeu de mot avec “Past” existe aussi.",
+                text: "Afin de compléter l’application, un **sélecteur de couleur** est disponible, donnant toutes les informations pertinentes d’une couleur, comme les conversions, son nom approximatif, son contraste sur du noir, blanc, ou une autre couleur, ses équivalences avec différents types de daltonisme, et surtout l’**Indice de BAST**. Il mesure, de 0 à 100, l’**entropie de nommage** d’une couleur dans l’espace **OKLab** : plus l’indice est élevé, plus le nom de la couleur est ambigu. Les centroïdes de couleur utilisés comme références sont établis à partir du [Color Survey de XKCD](https://blog.xkcd.com/2010/05/03/color-survey-results/). C’est de là que RGBAST tient son nom, même si un jeu de mot avec “Past” existe aussi.",
             },
             {
                 id: "rgbast-story-9",
@@ -104,7 +138,7 @@ const WEB_PROJECTS: ProjectData[] = [
                 id: "rgbast-story-10",
                 layout: "split-right-image",
                 text: "J’ai donc implémenté ce sélecteur, en le rendant le plus intuitif et maniable possible : avec des **sliders** pour chaque axe, permettant de “trancher” le cube pour accéder aux valeurs en son centre, et un 4ème slider optionnel pour limiter le nombre de valeurs par axe. Vous devez vous dire : à quoi sert un sélecteur 3D de couleurs ? … Ça sert à rien, j’avoue. Mais si jamais quelqu’un en a besoin, ça existe. C’est toute l’essence de RGBAST.",
-                image: "/rgbast/rgbast-cube.png",
+                image: projectImages.rgbastCube.src,
                 imageAlt: "Section avec en parallèle rgbast-cube",
             },
             {
@@ -140,21 +174,21 @@ const WEB_PROJECTS: ProjectData[] = [
             "Jest",
         ],
         screenshots: [
-            "/2clock/2clock-1.png",
-            "/2clock/2clock-2.png",
-            "/2clock/2clock-3.png",
-            "/2clock/2clock-4.png",
-            "/2clock/2clock-5.png",
-            "/2clock/2clock-6.png",
-            "/2clock/2clock-7.png",
-            "/2clock/2clock-8.png",
-            "/2clock/2clock-9.png",
-            "/2clock/2clock-10.png",
-            "/2clock/2clock-11.png",
-            "/2clock/2clock-12.png",
-            "/2clock/2clock-13.png",
-            "/2clock/2clock-14.png",
-            "/2clock/2clock-15.png",
+            projectImages.twoClock1.src,
+            projectImages.twoClock2.src,
+            projectImages.twoClock3.src,
+            projectImages.twoClock4.src,
+            projectImages.twoClock5.src,
+            projectImages.twoClock6.src,
+            projectImages.twoClock7.src,
+            projectImages.twoClock8.src,
+            projectImages.twoClock9.src,
+            projectImages.twoClock10.src,
+            projectImages.twoClock11.src,
+            projectImages.twoClock12.src,
+            projectImages.twoClock13.src,
+            projectImages.twoClock14.src,
+            projectImages.twoClock15.src,
         ],
         story: [
             {
@@ -167,14 +201,14 @@ const WEB_PROJECTS: ProjectData[] = [
                 id: "2clock-story-2",
                 layout: "split-right-image",
                 text: "Chaque employé hérite par défaut du **Planning** général, mais peut également avoir son propre emploi du temps hebdomadaire, avec des jours de repos, des horaires précis de début et de fin, fonctionnant aussi avec les horaires nocturnes.",
-                image: "/2clock/2clock_planning.png",
+                image: projectImages.twoClockPlanning.src,
                 imageAlt: "Planning hebdomadaire dans 2Clock",
             },
             {
                 id: "2clock-story-3",
                 layout: "split-right-image",
                 text: "L’application étant uniquement numérique (sans système de badges physiques), afin de sécuriser le pointage, il s’effectue avec un code **éphémère** à 6 chiffres, s’actualisant toutes les 30 secondes, accessible uniquement par un responsable de l’équipe.",
-                image: "/2clock/2clock-clock.png",
+                image: projectImages.twoClockClock.src,
                 imageAlt: "Code de pointage éphémère dans 2Clock",
             },
             {
@@ -185,7 +219,7 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "2clock-story-5",
                 layout: "full-image",
-                image: "/2clock/2clock-kpi.png",
+                image: projectImages.twoClockKpi.src,
                 imageAlt: "Dashboard KPI de 2Clock",
             },
             {
@@ -197,7 +231,7 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "2clock-story-7",
                 layout: "full-image",
-                image: "/2clock/2clock-db.png",
+                image: projectImages.twoClockDb.src,
                 imageAlt: "Schéma de base de données de 2Clock",
             },
             {
@@ -238,11 +272,11 @@ const WEB_PROJECTS: ProjectData[] = [
             "PostgreSQL",
         ],
         screenshots: [
-            "/pathfinder/pathfinder-1.png",
-            "/pathfinder/pathfinder-2.png",
-            "/pathfinder/pathfinder-3.png",
-            "/pathfinder/pathfinder-4.png",
-            "/pathfinder/pathfinder-5.png",
+            projectImages.pathfinder1.src,
+            projectImages.pathfinder2.src,
+            projectImages.pathfinder3.src,
+            projectImages.pathfinder4.src,
+            projectImages.pathfinder5.src,
         ],
         story: [
             {
@@ -260,7 +294,7 @@ const WEB_PROJECTS: ProjectData[] = [
                 id: "pathfinder-story-0c",
                 layout: "split-right-image",
                 text: "Le **Sky Monitor** se démarque particulièrement par sa petite taille, sa facilité d’installation, et son prix réduit, en comparaison aux autres solutions. Malgré cela, il ne permet pas directement de décider de la localisation d’une station optique. C’est là que **Pathfinder** intervient.",
-                image: "/pathfinder/pathinder-skymonitor.png",
+                image: projectImages.pathinderSkymonitor.src,
                 imageAlt: "Sky Monitor de Miratlas",
             },
             {
@@ -273,7 +307,7 @@ const WEB_PROJECTS: ProjectData[] = [
                 id: "pathfinder-story-2",
                 layout: "split-right-image",
                 text: "Il permet également de voir les taux moyens de couverture nuageuse et de turbulence, par semestre et période de la journée, dans toute la planète, avec des layers de carte. Le taux de **TCC** (**Total Cloud Cover**) est visualisé à travers un spectre de couleurs de **1** (couverture totale) à **0** (absence de nuages), et il en va de même pour le **r0**, représentant le diamètre moyen d’une zone sans turbulence, de **0,01 m** à **0,15 m**. Ces images sont conçues de façon intuitive : plus les valeurs sont élevées, plus les couleurs sont chaudes et claires, représentant des conditions optimales pour les communications optiques.",
-                image: "/pathfinder/pathfinder-demo.png",
+                image: projectImages.pathfinderDemo.src,
                 imageAlt: "Démonstration de Pathfinder 1.0",
             },
             {
@@ -300,9 +334,9 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "pathfinder-story-6b",
                 layout: "full-image",
-                image: "/pathfinder/pathfinder-histograms.png",
+                image: projectImages.pathfinderHistograms.src,
                 imageAlt: "Histogrammes de Pathfinder 2.0",
-                imageSecondary: "/pathfinder/pathfinder-timeseries.png",
+                imageSecondary: projectImages.pathfinderTimeseries.src,
                 imageSecondaryAlt: "Séries temporelles de Pathfinder 2.0",
             },
             {
@@ -325,7 +359,7 @@ const WEB_PROJECTS: ProjectData[] = [
                 id: "pathfinder-story-9b",
                 layout: "split-right-image",
                 text: "Grâce aux données des colormaps, et à une fonction que j’ai réalisée qui trouve le placement d’une couleur, entre **0** et **1**, au sein d’un spectre, j’ai pu créer un **contrôleur de seuils**. Celui-ci va permettre de manipuler les seuils minimal et maximal des images, affichant des zones grises opaques sous le minimum, et de la transparence au-dessus du maximum. Il peut également ajuster le spectre aux seuils, ce qui va recalculer tous les pixels pour augmenter la lisibilité et le contraste.",
-                image: "/pathfinder/pathfinder-thresholds.png",
+                image: projectImages.pathfinderThresholds.src,
                 imageAlt: "Controleur de seuils pour les overlays Pathfinder",
             },
             {
@@ -336,7 +370,7 @@ const WEB_PROJECTS: ProjectData[] = [
             {
                 id: "pathfinder-story-10",
                 layout: "full-image",
-                image: "/pathfinder/pathfinder-3.png",
+                image: projectImages.pathfinder3.src,
                 imageAlt:
                     "Vue Pathfinder avec overlays et controleur de seuils",
             },
@@ -372,13 +406,13 @@ const WEB_PROJECTS: ProjectData[] = [
             "Docker",
         ],
         screenshots: [
-            "/ggps/ggps-1.png",
-            "/ggps/ggps-2.png",
-            "/ggps/ggps-3.png",
-            "/ggps/ggps-4.png",
-            "/ggps/ggps-5.png",
-            "/ggps/ggps-6.png",
-            "/ggps/ggps-7.png",
+            projectImages.ggps1.src,
+            projectImages.ggps2.src,
+            projectImages.ggps3.src,
+            projectImages.ggps4.src,
+            projectImages.ggps5.src,
+            projectImages.ggps6.src,
+            projectImages.ggps7.src,
         ],
         story: [
             {
@@ -425,12 +459,12 @@ const OTHER_PROJECTS_BASE: ProjectData[] = [
         isDark: false,
         iconType: "cubegrid",
         screenshots: [
-            "/bunchofcards/bunchofcards-1.png",
-            "/bunchofcards/bunchofcards-2.png",
-            "/bunchofcards/bunchofcards-3.png",
-            "/bunchofcards/bunchofcards-4.png",
-            "/bunchofcards/bunchofcards-5.png",
-            "/bunchofcards/bunchofcards-6.png",
+            bunchofcards1.src,
+            bunchofcards2.src,
+            bunchofcards3.src,
+            bunchofcards4.src,
+            bunchofcards5.src,
+            bunchofcards6.src,
         ],
         link: "https://cards.mathieu-hernandez.fr/",
         linkText: "voir bunchofcards",
@@ -445,7 +479,7 @@ const OTHER_PROJECTS_BASE: ProjectData[] = [
                 id: "bunchofcards-story-2",
                 layout: "text",
                 title: "Projet",
-                text: "**bunchofcards** contient des dizaines de cartes que j’ai manuellement **scannées** et **éditées**, pour qu’elles soient correctement rognées et toutes à la même échelle. Il les présente via une liste **scrollable**, où toutes les cartes **s’orientent** constamment vers le curseur, ou alors sur une grille répétant les cartes à **l’infini**. Cliquer sur une carte permet de la visualiser en **3D, recto-verso**, et d’obtenir une description de celle-ci.<br/><br/>Sur ce projet j’ai voulu reproduire une esthétique rétro, proche de **Windows XP**, et s’inspirant également du moteur de jeu **Source** (à travers les fonds quadrillés rose et noir, et un easter egg).<br/><br/>Ces cartes que je collectionne représentent des instants ou **expériences** de ma vie. D’autres détails et fonctionnalités les utilisant sont présents sur le site.",
+                text: "**bunchofcards** contient des dizaines de cartes que j’ai manuellement **scannées** et **éditées**, pour qu’elles soient correctement rognées et toutes à la même échelle. Il les présente via une liste **scrollable**, où toutes les cartes **s’orientent** constamment vers le curseur, ou alors sur une grille répétant les cartes à **l’infini**. Cliquer sur une carte permet de la visualiser en **3D, recto-verso**, et d’obtenir une description de celle-ci.<br/><br/>Sur ce projet, j’ai voulu reproduire une esthétique rétro, inspirée de **Windows XP**, notamment de sa **taskbar**, ainsi que du moteur de jeu **Source** (à travers les fonds quadrillés rose et noir, et un easter egg).<br/><br/>Ces cartes que je collectionne représentent des instants ou **expériences** de ma vie. D’autres détails et fonctionnalités les utilisant sont présents sur le site.",
             },
         ],
     },
@@ -463,8 +497,8 @@ const OTHER_PROJECTS_BASE: ProjectData[] = [
         isDark: true,
         iconType: "cubegrid",
         screenshots: [
-            "/glproject/glproject-1.png",
-            "/glproject/glproject-2.png",
+            projectImages.glproject1.src,
+            projectImages.glproject2.src,
         ],
         story: [
             {
